@@ -1,0 +1,25 @@
+{
+  "name": "TANGEDCO - Sample MVP",
+  "profiles": {
+    "upto500": {
+      "description": "Tariff set when total units <= 500 (first slab free 0-200).",
+      "slabs": [
+        { "min": 1, "max": 200, "rate": 0.0 },
+        { "min": 201, "max": 400, "rate": 4.7 },
+        { "min": 401, "max": 500, "rate": 6.3 }
+      ]
+    },
+    "above500": {
+      "description": "Tariff set when total units > 500 (first slab free 0-100).",
+      "slabs": [
+        { "min": 1, "max": 100, "rate": 0.0 },
+        { "min": 101, "max": 400, "rate": 4.7 },
+        { "min": 401, "max": 500, "rate": 6.3 },
+        { "min": 501, "max": 600, "rate": 8.4 },
+        { "min": 601, "max": 800, "rate": 9.45 },
+        { "min": 801, "max": 1000, "rate": 10.5 },
+        { "min": 1001, "max": null, "rate": 11.55 }
+      ]
+    }
+  }
+}
