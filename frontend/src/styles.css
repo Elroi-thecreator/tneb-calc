@@ -1,0 +1,5 @@
+/* minimal styles for the static UI */
+html,body,#root{height:100%}
+body{margin:0;padding:1rem}
+input{padding:6px 8px;margin-top:6px}
+button{padding:6px 10px}
