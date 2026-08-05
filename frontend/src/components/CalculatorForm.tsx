@@ -37,24 +37,40 @@ export default function CalculatorForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} style={{display:'grid',gap:12}}>
-      <label>
-        Units (bi-monthly)
-        <input type="number" value={units} onChange={e => setUnits(Number(e.target.value))} />
-      </label>
+    <form onSubmit={onSubmit} className="bg-white dark:bg-slate-900/60 p-6 rounded-xl shadow-md space-y-4">
       <div>
-        <button type="submit">Calculate</button>
-        <button type="button" onClick={() => { setUnits(0); setResult(null) }} style={{marginLeft:8}}>Reset</button>
+        <label className="block text-sm font-medium text-gray-700 dark:text-gray-200">Units (bi-monthly)</label>
+        <input
+          type="number"
+          value={units}
+          onChange={(e) => setUnits(Number(e.target.value))}
+          className="mt-2 w-full p-3 rounded-md border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100"
+        />
       </div>
 
-      {loading && <div>Loading...</div>}
-      {error && <div style={{color:'red'}}>{error}</div>}
+      <div className="flex items-center gap-3">
+        <button type="submit" className="px-4 py-2 bg-tangedco-500 text-white rounded-md shadow">Calculate</button>
+        <button
+          type="button"
+          className="px-4 py-2 border rounded-md bg-white/50 dark:bg-gray-800"
+          onClick={() => {
+            setUnits(0)
+            setResult(null)
+          }}
+        >
+          Reset
+        </button>
+        {loading && <div className="text-sm text-gray-500">Calculating…</div>}
+      </div>
+
+      {error && <div className="text-sm text-red-500">{error}</div>}
+
       {result && (
-        <div>
-          <div>Total: ₹{result.totalCost}</div>
-          <div>Cost/unit: ₹{result.costPerUnit}</div>
-          <div>Profile: {result.appliedProfile}</div>
-          <div>Subsidy: ₹{result.subsidy}</div>
+        <div className="mt-4 bg-gray-50 dark:bg-gray-800 p-4 rounded-md">
+          <div className="text-lg font-semibold">Total: ₹{result.totalCost}</div>
+          <div className="text-sm text-gray-600 dark:text-gray-300">Cost/unit: ₹{result.costPerUnit}</div>
+          <div className="text-sm text-gray-600 dark:text-gray-300">Profile: {result.appliedProfile}</div>
+          <div className="text-sm text-emerald-600">Subsidy: ₹{result.subsidy}</div>
         </div>
       )}
     </form>

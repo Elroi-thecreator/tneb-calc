@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react'
 import CalculatorForm from './components/CalculatorForm'
 import { pingBackend, getApiBase } from './api'
+import Header from './components/Header'
 
 export default function App() {
   const [status, setStatus] = useState<'unknown'|'online'|'offline'>('unknown')
@@ -24,7 +25,6 @@ export default function App() {
   }
 
   useEffect(() => {
-    // initial check on mount
     check()
     return () => {
       if (intervalRef.current) window.clearInterval(intervalRef.current)
@@ -33,7 +33,6 @@ export default function App() {
 
   useEffect(() => {
     if (keepAlive) {
-      // ping immediately and then every 5 minutes
       check()
       intervalRef.current = window.setInterval(check, 5 * 60 * 1000)
     } else {
@@ -48,25 +47,37 @@ export default function App() {
   }, [keepAlive])
 
   return (
-    <div style={{maxWidth:800,margin:'2rem auto',fontFamily:'system-ui,Segoe UI,Roboto'}}>
-      <header style={{display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-        <h1>TANGEDCO Smart Bill (Static UI)</h1>
-        <div style={{display:'flex',gap:8,alignItems:'center'}}>
-          <div style={{fontSize:12}}>Backend: <strong style={{color: status === 'online' ? 'green' : status === 'offline' ? 'red' : 'gray'}}>{status}</strong></div>
-          <button onClick={() => check()} style={{padding:'6px 8px'}}>Connect</button>
-          <button onClick={() => setKeepAlive(k => !k)} style={{padding:'6px 8px'}}>{keepAlive ? 'Stop keep-alive' : 'Keep alive'}</button>
+    <div className="min-h-screen bg-gradient-to-b from-white to-gray-100 dark:from-slate-900 dark:to-slate-800 transition-colors">
+      <div className="max-w-3xl mx-auto p-4">
+        <Header />
+
+        <div className="mt-6 flex items-center justify-between gap-4">
+          <div className="text-sm">Backend: <strong className={`${status === 'online' ? 'text-emerald-600' : status === 'offline' ? 'text-red-500' : 'text-gray-500'}`}>{status}</strong></div>
+          <div className="flex items-center gap-2">
+            <button className="px-3 py-1 border rounded-md" onClick={() => check()}>Connect</button>
+            <button className="px-3 py-1 border rounded-md" onClick={() => setKeepAlive(k => !k)}>{keepAlive ? 'Stop keep-alive' : 'Keep alive'}</button>
+          </div>
         </div>
-      </header>
 
-      {lastPing && <div style={{fontSize:12,color:'#666'}}>Last successful ping: {new Date(lastPing).toLocaleTimeString()}</div>}
+        {lastPing && <div className="text-xs text-gray-500 mt-2">Last successful ping: {new Date(lastPing).toLocaleTimeString()}</div>}
 
-      <main style={{marginTop:16}}>
-        <CalculatorForm />
-      </main>
+        <main className="mt-6">
+          <section className="mb-6">
+            <div className="rounded-xl p-6 bg-hero-gradient text-white shadow-lg">
+              <h2 className="text-2xl font-bold">Accurate TANGEDCO bill calculations</h2>
+              <p className="mt-1 text-sm opacity-90">Calculate your bi-monthly bill, explore solar offsets and savings.</p>
+            </div>
+          </section>
 
-      {!API && (
-        <div style={{marginTop:16,color:'orange'}}>VITE_API_URL is not set. The UI cannot reach the backend until you set the VITE_API_URL environment variable in Render to your backend URL.</div>
-      )}
+          <section>
+            <CalculatorForm />
+          </section>
+        </main>
+
+        {!API && (
+          <div className="mt-6 p-4 bg-yellow-50 dark:bg-yellow-900/20 text-yellow-800 rounded-md">VITE_API_URL is not set. The UI cannot reach the backend until you set the VITE_API_URL environment variable in Render to your backend URL.</div>
+        )}
+      </div>
     </div>
   )
 }
