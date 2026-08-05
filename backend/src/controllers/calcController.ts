@@ -7,6 +7,8 @@ const router = Router()
 
 router.get('/tariffs', (req, res) => res.json(tariffs))
 
+router.get('/health', (req, res) => res.json({ status: 'ok', timestamp: Date.now() }))
+
 router.post('/calculate', (req, res) => {
   const { units } = req.body
   if (typeof units !== 'number') return res.status(400).json({ error: 'units required' })
